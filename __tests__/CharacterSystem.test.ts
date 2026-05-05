@@ -2,7 +2,7 @@ import { CharacterSystem } from '../engine/CharacterSystem'
 import characters from '../scenarios/school/characters.json'
 import { CharacterDef } from '../engine/GameState'
 
-const pool = characters as CharacterDef[]
+const pool = characters as unknown as CharacterDef[]
 
 describe('CharacterSystem', () => {
   describe('drawCharacters', () => {
