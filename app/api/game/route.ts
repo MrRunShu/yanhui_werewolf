@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   }
 
   if (body.action === 'start') {
-    const charPool = (await import('../../../scenarios/school/characters.json')).default as CharacterDef[]
+    const charPool = (await import('../../../scenarios/school/characters.json')).default as unknown as CharacterDef[]
     const count = body.playerCount ?? 8
     const drawn = CharacterSystem.drawCharacters(charPool, count)
     const players = CharacterSystem.assignRoles(drawn, 2)
