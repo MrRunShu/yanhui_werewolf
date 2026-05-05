@@ -1,0 +1,133 @@
+[
+  {
+    "id": "lin_xiao_hong",
+    "name": "林小红",
+    "gender": "female",
+    "role": "文艺委员",
+    "personality": ["内敛", "敏感", "保护欲强"],
+    "ability": { "name": "聆听", "desc": "每天白天可以偷听一段他人的私下对话，结果写入暗线" },
+    "secrets": ["暗恋班长已经两年", "昨晚曾独自去过图书室"],
+    "relationships": {
+      "zhang_wei": { "type": "暗恋", "affinity": 85 },
+      "wang_fang": { "type": "闺蜜", "affinity": 70 },
+      "chen_qiang": { "type": "普通同学", "affinity": 30 }
+    }
+  },
+  {
+    "id": "zhang_wei",
+    "name": "张伟",
+    "gender": "male",
+    "role": "班长",
+    "personality": ["强势", "有组织力", "善于伪装"],
+    "ability": { "name": "号召", "desc": "投票阶段可以发表演讲，影响1名中立角色的投票倾向" },
+    "secrets": ["知道上次考试有人作弊", "与校外社会人员有联系"],
+    "relationships": {
+      "lin_xiao_hong": { "type": "有好感但未表白", "affinity": 55 },
+      "chen_qiang": { "type": "兄弟", "affinity": 80 }
+    }
+  },
+  {
+    "id": "wang_fang",
+    "name": "王芳",
+    "gender": "female",
+    "role": "学习委员",
+    "personality": ["理性", "谨慎", "不轻信他人"],
+    "ability": { "name": "观察", "desc": "每天可以精准记录一名角色当天的行动轨迹" },
+    "secrets": ["家里发生过变故，性格因此大变", "怀疑有人在监视她"],
+    "relationships": {
+      "lin_xiao_hong": { "type": "闺蜜", "affinity": 72 },
+      "zhang_wei": { "type": "尊重但保持距离", "affinity": 40 }
+    }
+  },
+  {
+    "id": "chen_qiang",
+    "name": "陈强",
+    "gender": "male",
+    "role": "体育委员",
+    "personality": ["直爽", "冲动", "忠义"],
+    "ability": { "name": "震慑", "desc": "可以阻止一名角色当晚使用能力（不影响狼人杀人）" },
+    "secrets": ["为保护朋友曾撒过大谎", "暗中调查过一件事"],
+    "relationships": {
+      "zhang_wei": { "type": "兄弟", "affinity": 88 },
+      "liu_mei": { "type": "青梅竹马", "affinity": 65 }
+    }
+  },
+  {
+    "id": "liu_mei",
+    "name": "刘梅",
+    "gender": "female",
+    "role": "生活委员",
+    "personality": ["温柔", "善解人意", "容易动摇"],
+    "ability": { "name": "安抚", "desc": "可以让一名角色当天情绪稳定，使其更愿意透露信息" },
+    "secrets": ["见过一些不该见的事情", "晚上经常失眠在走廊游荡"],
+    "relationships": {
+      "chen_qiang": { "type": "青梅竹马", "affinity": 68 },
+      "zhao_jun": { "type": "有心结但表面和平", "affinity": 25 }
+    }
+  },
+  {
+    "id": "zhao_jun",
+    "name": "赵军",
+    "gender": "male",
+    "role": "纪律委员",
+    "personality": ["冷漠", "多疑", "观察力强"],
+    "ability": { "name": "直觉", "desc": "每天可以感知一名角色是否对自己撒谎（非100%准确）" },
+    "secrets": ["曾经被人陷害", "对某人有深深的怀恨"],
+    "relationships": {
+      "liu_mei": { "type": "旧怨", "affinity": 20 },
+      "wang_fang": { "type": "相互欣赏", "affinity": 58 }
+    }
+  },
+  {
+    "id": "sun_li",
+    "name": "孙莉",
+    "gender": "female",
+    "role": "宣传委员",
+    "personality": ["活泼", "消息灵通", "口风不严"],
+    "ability": { "name": "传言", "desc": "可以在角色间散布一条消息（可真可假），影响其他NPC的perspective" },
+    "secrets": ["掌握了一个惊人的秘密但不敢说出口", "和某个老师关系异常亲密"],
+    "relationships": {
+      "lin_xiao_hong": { "type": "普通朋友", "affinity": 45 },
+      "zhang_wei": { "type": "暗中对立", "affinity": 18 }
+    }
+  },
+  {
+    "id": "li_hao",
+    "name": "李浩",
+    "gender": "male",
+    "role": "卫生委员",
+    "personality": ["懦弱", "墙头草", "但有良知"],
+    "ability": { "name": "隐匿", "desc": "某一夜可以完全隐藏自己的行动，不被任何人察觉" },
+    "secrets": ["目击过一件事但不敢作证", "欠了某人一个大人情"],
+    "relationships": {
+      "sun_li": { "type": "单恋", "affinity": 72 },
+      "zhao_jun": { "type": "惧怕", "affinity": 15 }
+    }
+  },
+  {
+    "id": "he_yu",
+    "name": "何宇",
+    "gender": "male",
+    "role": "图书管理员（兼）",
+    "personality": ["沉默寡言", "博学", "难以捉摸"],
+    "ability": { "name": "存档", "desc": "可以记录并在之后的一轮中披露某个角色某时刻的位置" },
+    "secrets": ["长时间独处图书室，目睹过很多事", "有一段不愿提及的过去"],
+    "relationships": {
+      "wang_fang": { "type": "惺惺相惜", "affinity": 60 },
+      "zhang_wei": { "type": "厌恶", "affinity": 10 }
+    }
+  },
+  {
+    "id": "xia_xue",
+    "name": "夏雪",
+    "gender": "female",
+    "role": "班级心理委员",
+    "personality": ["敏锐", "共情能力强", "有时过于直白"],
+    "ability": { "name": "共情", "desc": "可以感知一名角色当前最强烈的情绪（恐惧/愧疚/愤怒/平静）" },
+    "secrets": ["曾经有过心理咨询经历", "对某人的行为模式有不寻常的判断"],
+    "relationships": {
+      "liu_mei": { "type": "互相支持", "affinity": 75 },
+      "he_yu": { "type": "好奇与警惕并存", "affinity": 38 }
+    }
+  }
+]
