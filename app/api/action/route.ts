@@ -32,9 +32,21 @@ function parseActionType(input: string): string {
 
 // POST /api/action  body: { gameId: string, input: string, targetId?: string }
 export async function POST(request: Request) {
-  const body = await request.json() as {
-    gameId: string; input: string; targetId?: string
+  let body: { gameId: string; input: string; targetId?: string }
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'invalid request' }, { status: 400 })
   }
+  try {
+    return await handleAction(body)
+  } catch (err) {
+    console.error('action error:', err)
+    return NextResponse.json({ error: String(err) }, { status: 500 })
+  }
+}
+
+async function handleAction(body: { gameId: string; input: string; targetId?: string }) {
 
   let state = await readState(body.gameId)
   if (!state) return NextResponse.json({ error: 'game not found' }, { status: 404 })

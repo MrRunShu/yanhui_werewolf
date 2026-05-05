@@ -28,8 +28,8 @@ export default function GamePage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ gameId: gameState.id, input, targetId: selectedTargetId }),
     })
-    const { state } = await res.json() as { state: GameState; npcReply: string }
-    setGameState(state)
+    const data = await res.json() as { state?: GameState; npcReply?: string; error?: string }
+    if (data.state) setGameState(data.state)
   }
 
   async function handleAdvancePhase() {

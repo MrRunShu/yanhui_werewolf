@@ -31,8 +31,11 @@ export default function DialoguePanel({
     const msg = input.trim()
     setInput('')
     setLoading(true)
-    await onAction(msg)
-    setLoading(false)
+    try {
+      await onAction(msg)
+    } finally {
+      setLoading(false)
+    }
   }
 
   function handleKeyDown(e: React.KeyboardEvent) {
