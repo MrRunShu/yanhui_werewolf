@@ -82,7 +82,7 @@
 
 <div class="title">🐺 盐灰狼人杀 · 游戏流程导图</div>
 <div class="subtitle">随 brainstorm 持续更新 · 绿=规则引擎 · 紫=LLM表达 · 黄=新增/已确认 · 红=待定</div>
-<div class="version">v5 · 2026-05-06</div>
+<div class="version">v6 · 2026-05-06</div>
 
 <!-- ── 主流程 ── -->
 <div class="map">
@@ -128,10 +128,12 @@
     <div class="phase-title">④ 夜晚</div>
     <div class="item done">✔ 仪式规则持续（无需重复布置）</div>
     <div class="item done">✔ 无 Alibi 机制</div>
-    <div class="item rule">▶ 规则标记 KeyNPC → 选目标</div>
-    <div class="item llm">◆ 狼人密谋对话（多狼分歧时）</div>
-    <div class="item rule">▶ 杀人 → 结构化 Event</div>
-    <div class="item rule">▶ 目击者规则计算</div>
+    <div class="item done">✔ 无目击者机制（P2再引入）</div>
+    <div class="item rule">▶ 狼人密谋：Intent一致→直接选目标</div>
+    <div class="item llm">◆ Intent分歧时 LLM 生成密谋对话</div>
+    <div class="item done">✔ finalTarget 可以是任意存活角色</div>
+    <div class="item new">★ 含狼队友（不稳定时可铲除队友）</div>
+    <div class="item rule">▶ 杀人 → KillEvent，knownBy: 所有狼</div>
     <div class="item new">★ P2: 人类可自杀抵消击杀</div>
   </div>
   <div class="arrow">→</div>
@@ -174,14 +176,15 @@
 
   <div class="box analysis">
     <div class="box-title">🧠 分析图（每角色的主观世界模型）</div>
-    <div class="bi done">✔ 由"该角色知道的Events"构成</div>
+    <div class="bi done">✔ 由角色 known 事件列表构成</div>
     <div class="bi done">✔ 输出：对每人是狼/人的概率估算</div>
-    <div class="bi rule">▶ 规则决定"该角色能看到哪些事件"</div>
+    <div class="bi rule">▶ knownBy 字段控制谁知道哪些事件</div>
     <div class="bi rule">▶ 黎明后 + 关键事件后自动更新</div>
     <div class="bi done">✔ 玩家发言实时写入，当轮即生效</div>
     <div class="bi done">✔ 玩家看不到NPC分析图</div>
     <div class="bi new">★ 包含"预期行为"概念（KeyNPC期待）</div>
     <div class="bi new">★ 行为异常 → 狼概率上升</div>
+    <div class="bi new">★ wolfProbability 更新规则为示例，待调参</div>
     <div class="bi llm">◆ LLM 基于分析图生成发言/指控</div>
   </div>
 
@@ -199,12 +202,14 @@
 <!-- ── 子系统 Row 2 ── -->
 <div class="row2" style="margin-top:10px;">
   <div class="box meeting">
-    <div class="box-title">🗣️ 投票会议·结构（3-5轮）</div>
-    <div class="bi done">✔ AI NPC 先发言 → 玩家后应对</div>
-    <div class="bi done">✔ 每轮 NPC 基于分析图+目标+性格发言</div>
-    <div class="bi done">✔ 系统直接生成玩家应对选项（无需日志）</div>
-    <div class="bi done">✔ 玩家发言即时更新所有 NPC 分析图</div>
-    <div class="bi rule">▶ 轮次结束条件由规则决定</div>
+    <div class="box-title">🗣️ 投票会议·结构（约3轮）</div>
+    <div class="bi done">✔ 首发言人算法：全场平均狼概率最低 + 主导型性格</div>
+    <div class="bi done">✔ 首发言触发 EVENT → 更新所有角色分析图</div>
+    <div class="bi done">✔ 规则评估每角色意图 → 标记 KeyNPC 发言</div>
+    <div class="bi done">✔ 非 KeyNPC 静默，不触发 LLM</div>
+    <div class="bi done">✔ 玩家可选择插入或不插入发言</div>
+    <div class="bi done">✔ 玩家发言即时更新所有角色分析图</div>
+    <div class="bi done">✔ 委托投票：委托人先投，玩家后投</div>
     <div class="bi rule">▶ 最终投票由规则计票</div>
     <div class="bi done">✔ 平票 → 追加自辩轮 → 再平票无人死</div>
   </div>
@@ -238,6 +243,7 @@
       <div class="arch-arrow">→</div>
       <div class="arch-box" style="background:#1f2937;color:#d1d5db;">发言<br><span style="font-size:9px;font-weight:400">输出</span></div>
     </div>
+    <div class="bi done">✔ 玩家与NPC同一 CharacterInstance Class</div>
     <div class="bi done">✔ 底层逻辑（目标+分析）由规则引擎驱动</div>
     <div class="bi done">✔ 具体发言由LLM结合性格生成</div>
     <div class="bi new">★ 奸诈型：见风使舵，不直抒胸臆</div>
