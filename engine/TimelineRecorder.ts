@@ -1,46 +1,34 @@
 import { GameState, GameEvent } from './GameState'
 
 export const TimelineRecorder = {
-  recordPublic(state: GameState, event: GameEvent): GameState {
+  recordEvent(state: GameState, event: GameEvent): GameState {
+    const updatedPlayers = state.players.map(p =>
+      event.knownBy.includes(p.id)
+        ? { ...p, known: [...p.known, event] }
+        : p
+    )
+    const isPublic = event.knownBy.includes('protagonist')
     return {
       ...state,
       events: [...state.events, event],
-      timeline: {
-        ...state.timeline,
-        public: [...state.timeline.public, event],
-      },
+      players: updatedPlayers,
+      timeline: isPublic
+        ? { public: [...state.timeline.public, event] }
+        : state.timeline,
     }
   },
 
-  recordHidden(state: GameState, event: GameEvent): GameState {
-    return {
-      ...state,
-      timeline: {
-        ...state.timeline,
-        hidden: [...state.timeline.hidden, event],
-      },
-    }
+  recordToAll(state: GameState, event: GameEvent): GameState {
+    const allAliveIds = state.players.filter(p => p.alive).map(p => p.id)
+    return TimelineRecorder.recordEvent(state, { ...event, knownBy: allAliveIds })
   },
 
-  recordToCharacterPerspective(
-    state: GameState,
-    event: GameEvent,
-    characterId: string
-  ): GameState {
-    return {
-      ...state,
-      players: state.players.map(p =>
-        p.id === characterId
-          ? { ...p, perspective: [...p.perspective, event] }
-          : p
-      ),
-    }
+  recordToWolves(state: GameState, event: GameEvent): GameState {
+    const wolfIds = state.players.filter(p => p.werewolf && p.alive).map(p => p.id)
+    return TimelineRecorder.recordEvent(state, { ...event, knownBy: wolfIds })
   },
 
-  recordSystemEvent(state: GameState, event: GameEvent): GameState {
-    return {
-      ...state,
-      events: [...state.events, event],
-    }
+  recordSystem(state: GameState, event: GameEvent): GameState {
+    return { ...state, events: [...state.events, event] }
   },
 }

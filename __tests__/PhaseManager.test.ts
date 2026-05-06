@@ -4,9 +4,10 @@ import { GameState } from '../engine/GameState'
 function makeState(phase: 'day' | 'night', day: number): GameState {
   return {
     id: 'test', scenario: 'school', phase, day,
-    players: [], protagonist: { knownFacts: [] },
-    events: [], timeline: { public: [], hidden: [] },
+    players: [], events: [], timeline: { public: [] },
     clues: [], votes: {}, alive: [], result: 'ongoing',
+    actionPoints: 3, analysisCharts: [], characterGoals: [],
+    voteRound: 0, ritualRule: '',
   }
 }
 
@@ -31,6 +32,12 @@ describe('PhaseManager', () => {
       const next = PhaseManager.advancePhase(state)
       expect(next.votes).toEqual({})
     })
+
+    it('resets actionPoints to 3 on phase advance', () => {
+      const state = { ...makeState('day', 1), actionPoints: 0 }
+      const next = PhaseManager.advancePhase(state)
+      expect(next.actionPoints).toBe(3)
+    })
   })
 
   describe('createInitialState', () => {
@@ -39,6 +46,13 @@ describe('PhaseManager', () => {
       expect(state.day).toBe(1)
       expect(state.phase).toBe('day')
       expect(state.result).toBe('ongoing')
+    })
+
+    it('initializes actionPoints, voteRound, and ritualRule', () => {
+      const state = PhaseManager.createInitialState('test-id')
+      expect(state.actionPoints).toBe(3)
+      expect(state.voteRound).toBe(0)
+      expect(state.ritualRule).toBe('')
     })
   })
 })

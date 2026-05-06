@@ -8,7 +8,7 @@ type Props = {
 
 function dotColor(event: GameEvent): string {
   if (event.actor === 'protagonist') return '#7c3aed'
-  if (event.type === 'death') return '#dc2626'
+  if (event.type === 'death_announcement') return '#dc2626'
   return '#374151'
 }
 
@@ -53,12 +53,12 @@ export default function TimelinePanel({ events, day, phase }: Props) {
                   width: 6, height: 6, borderRadius: '50%',
                   background: dotColor(event),
                   marginTop: 4, flexShrink: 0,
-                  border: event.actor !== 'protagonist' && event.type !== 'death' ? '1px solid #6b7280' : 'none',
+                  border: event.actor !== 'protagonist' && event.type !== 'death_announcement' ? '1px solid #6b7280' : 'none',
                 }} />
                 <div style={{ fontSize: 9, lineHeight: 1.6, color: '#9ca3af' }}>
                   {event.actor === 'protagonist'
                     ? <span style={{ color: '#c4b5fd' }}>{event.desc}</span>
-                    : event.type === 'death'
+                    : event.type === 'death_announcement'
                     ? <span style={{ color: '#f87171' }}>{event.desc}</span>
                     : <span style={{ color: '#6b7280' }}>{event.desc}</span>
                   }

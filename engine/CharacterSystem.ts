@@ -1,5 +1,16 @@
 import { CharacterDef, CharacterInstance, RelationshipDef } from './GameState'
 
+const PROTAGONIST_DEF: CharacterDef = {
+  id: 'protagonist',
+  name: '你',
+  gender: 'male',
+  role: '转学生',
+  personality: ['好奇', '谨慎'],
+  ability: { name: '观察', desc: '以旁观者视角观察一切' },
+  secrets: [],
+  relationships: {},
+}
+
 export const CharacterSystem = {
   drawCharacters(pool: CharacterDef[], count: number): CharacterDef[] {
     if (count > pool.length) {
@@ -18,9 +29,19 @@ export const CharacterSystem = {
       ...char,
       werewolf: werewolfIndices.has(i),
       alive: true,
-      perspective: [],
+      known: [],
       discoveredSecrets: [],
     }))
+  },
+
+  createProtagonist(): CharacterInstance {
+    return {
+      ...PROTAGONIST_DEF,
+      werewolf: false,
+      alive: true,
+      known: [],
+      discoveredSecrets: [],
+    }
   },
 
   getRelationship(

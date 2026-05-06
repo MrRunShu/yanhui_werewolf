@@ -3,9 +3,9 @@ import { GameState } from './GameState'
 export const PhaseManager = {
   advancePhase(state: GameState): GameState {
     if (state.phase === 'day') {
-      return { ...state, phase: 'night', votes: {} }
+      return { ...state, phase: 'night', votes: {}, actionPoints: 3 }
     }
-    return { ...state, phase: 'day', day: state.day + 1, votes: {} }
+    return { ...state, phase: 'day', day: state.day + 1, votes: {}, actionPoints: 3 }
   },
 
   createInitialState(id: string): GameState {
@@ -15,13 +15,17 @@ export const PhaseManager = {
       phase: 'day',
       day: 1,
       players: [],
-      protagonist: { knownFacts: [] },
       events: [],
-      timeline: { public: [], hidden: [] },
+      timeline: { public: [] },
       clues: [],
       votes: {},
       alive: [],
       result: 'ongoing',
+      actionPoints: 3,
+      analysisCharts: [],
+      characterGoals: [],
+      voteRound: 0,
+      ritualRule: '',
     }
   },
 }

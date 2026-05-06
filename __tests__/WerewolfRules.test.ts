@@ -5,7 +5,7 @@ function makePlayer(id: string, werewolf: boolean, alive = true): CharacterInsta
   return {
     id, name: id, gender: 'male', role: '村民', werewolf, alive,
     personality: [], ability: { name: '', desc: '' },
-    secrets: [], relationships: {}, perspective: [], discoveredSecrets: [],
+    secrets: [], relationships: {}, known: [], discoveredSecrets: [],
   }
 }
 

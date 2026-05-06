@@ -64,7 +64,7 @@ export default function DialoguePanel({
         </div>
       )
     }
-    if (event.type === 'death') {
+    if (event.type === 'death_announcement') {
       return (
         <div key={i} style={{
           background: '#1a0808', border: '1px solid #dc2626',

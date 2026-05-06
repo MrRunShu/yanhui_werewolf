@@ -36,11 +36,21 @@ describe('CharacterSystem', () => {
       expect(assigned.every(c => c.alive)).toBe(true)
     })
 
-    it('initializes perspective and discoveredSecrets as empty arrays', () => {
+    it('initializes known and discoveredSecrets as empty arrays', () => {
       const drawn = CharacterSystem.drawCharacters(pool, 6)
       const assigned = CharacterSystem.assignRoles(drawn, 2)
-      expect(assigned.every(c => c.perspective.length === 0)).toBe(true)
+      expect(assigned.every(c => c.known.length === 0)).toBe(true)
       expect(assigned.every(c => c.discoveredSecrets.length === 0)).toBe(true)
+    })
+  })
+
+  describe('createProtagonist', () => {
+    it('creates protagonist with id protagonist', () => {
+      const p = CharacterSystem.createProtagonist()
+      expect(p.id).toBe('protagonist')
+      expect(p.werewolf).toBe(false)
+      expect(p.alive).toBe(true)
+      expect(p.known).toHaveLength(0)
     })
   })
 
