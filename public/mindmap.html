@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>盐灰狼人杀 · 游戏流程导图</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Microsoft YaHei', sans-serif; }
+  body { background: #0d0d1a; color: #d1d5db; margin: 0; padding: 20px; min-width: 1300px; }
+  .title  { text-align: center; color: #a78bfa; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #4b5563; font-size: 12px; margin-bottom: 6px; }
+  .version  { text-align: center; color: #374151; font-size: 10px; margin-bottom: 18px; }
+
+  /* ── 主流程 ── */
+  .map { display: flex; gap: 8px; align-items: flex-start; overflow-x: auto; padding-bottom: 10px; }
+  .phase { background: #111827; border-radius: 10px; padding: 13px; min-width: 162px; max-width: 162px; border-top: 3px solid #374151; }
+  .phase.d0   { border-top-color: #7c3aed; }
+  .phase.day  { border-top-color: #f59e0b; }
+  .phase.vote { border-top-color: #3b82f6; }
+  .phase.night{ border-top-color: #6366f1; }
+  .phase.dawn { border-top-color: #ec4899; }
+  .phase.end  { border-top-color: #10b981; }
+  .phase-title { font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+  .phase.d0   .phase-title { color: #a78bfa; }
+  .phase.day  .phase-title { color: #fbbf24; }
+  .phase.vote .phase-title { color: #60a5fa; }
+  .phase.night .phase-title{ color: #818cf8; }
+  .phase.dawn .phase-title { color: #f472b6; }
+  .phase.end  .phase-title { color: #34d399; }
+  .item { font-size: 11px; padding: 3px 0; border-bottom: 1px solid #1f2937; line-height: 1.6; }
+  .item:last-child { border-bottom: none; }
+  .gap  { color: #ef4444; font-weight: 600; }
+  .llm  { color: #c4b5fd; }
+  .rule { color: #34d399; }
+  .neutral { color: #9ca3af; }
+  .new  { color: #fbbf24; font-weight: 600; }
+  .done { color: #4ade80; font-weight: 600; }
+  .arrow { display: flex; align-items: center; color: #374151; font-size: 22px; padding-top: 34px; flex-shrink: 0; }
+
+  /* ── 子系统卡片 ── */
+  .row2 { display: flex; gap: 10px; margin-top: 14px; }
+  .box { background: #111827; border-radius: 10px; padding: 14px; flex: 1; border-left: 3px solid; }
+  .box.goal     { border-left-color: #f59e0b; }
+  .box.analysis { border-left-color: #06b6d4; }
+  .box.decision { border-left-color: #7c3aed; }
+  .box.meeting  { border-left-color: #3b82f6; }
+  .box.npc-arch { border-left-color: #ec4899; }
+  .box.ai-inter { border-left-color: #f97316; }
+  .box-title { font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+  .box.goal     .box-title { color: #fbbf24; }
+  .box.analysis .box-title { color: #22d3ee; }
+  .box.decision .box-title { color: #a78bfa; }
+  .box.meeting  .box-title { color: #60a5fa; }
+  .box.npc-arch .box-title { color: #f472b6; }
+  .box.ai-inter .box-title { color: #fb923c; }
+  .bi { font-size: 11px; color: #9ca3af; padding: 3px 0; border-bottom: 1px solid #1f2937; line-height: 1.6; }
+  .bi:last-child { border-bottom: none; }
+  .bi.llm  { color: #c4b5fd; }
+  .bi.rule { color: #34d399; }
+  .bi.new  { color: #fbbf24; font-weight: 600; }
+  .bi.done { color: #4ade80; font-weight: 600; }
+  .bi.q    { color: #ef4444; font-weight: 600; }
+
+  /* ── NPC 架构图 ── */
+  .arch-flow { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; flex-wrap: wrap; }
+  .arch-box { border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 600; text-align: center; line-height: 1.4; }
+  .arch-arrow { color: #4b5563; font-size: 16px; flex-shrink: 0; }
+
+  /* ── LLM 边界 ── */
+  .boundary-box { background: #1a0a2e; border: 1px solid #7c3aed; border-radius: 10px; padding: 14px 18px; margin-top: 14px; }
+  .bt { color: #c4b5fd; font-size: 13px; font-weight: 700; margin-bottom: 9px; }
+  .brow { display: flex; gap: 8px; margin-bottom: 6px; align-items: flex-start; }
+  .badge { font-size: 10px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .btext { font-size: 11px; color: #9ca3af; line-height: 1.6; }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 18px; margin-top: 14px; justify-content: center; flex-wrap: wrap; }
+  .leg { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="title">🐺 盐灰狼人杀 · 游戏流程导图</div>
+<div class="subtitle">随 brainstorm 持续更新 · 绿=规则引擎 · 紫=LLM表达 · 黄=新增/已确认 · 红=待定</div>
+<div class="version">v5 · 2026-05-06</div>
+
+<!-- ── 主流程 ── -->
+<div class="map">
+  <div class="phase d0">
+    <div class="phase-title">① 第0天·正常作息</div>
+    <div class="item done">✔ 固定：正常社交日</div>
+    <div class="item done">✔ 最多与2人交流（消耗行动点）</div>
+    <div class="item done">✔ 性格匹配→信息泄露</div>
+    <div class="item done">✔ 夜晚：老师布置仪式规则</div>
+    <div class="item done">✔ 规则持续全局，违反即死</div>
+    <div class="item rule">▶ 仪式内容规则生成</div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="phase day">
+    <div class="phase-title">② 白天·探索</div>
+    <div class="item done">✔ 每天3行动点</div>
+    <div class="item done">✔ 每次对话 -1 点</div>
+    <div class="item done">✔ 关键节点弹出免费</div>
+    <div class="item llm">◆ NPC 被动对话回应</div>
+    <div class="item rule">▶ 线索写入结构化事件</div>
+    <div class="item new">★ 玩家写思维日志</div>
+    <div class="item done">✔ 系统自动触发关键节点</div>
+    <div class="item done">✔ 节点生成3-4个选项(Event)</div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="phase vote">
+    <div class="phase-title">③ 白天·投票会议</div>
+    <div class="item done">✔ 3-5轮结构化交锋</div>
+    <div class="item done">✔ AI NPC先发言</div>
+    <div class="item done">✔ 玩家以外来者身份回应</div>
+    <div class="item done">✔ 系统直接生成玩家选项</div>
+    <div class="item done">✔ NPC发言立即更新所有分析图</div>
+    <div class="item llm">◆ NPC发言=意图+性格</div>
+    <div class="item rule">▶ 计票 / 淘汰结算</div>
+    <div class="item done">✔ 平票→追加一轮自辩</div>
+    <div class="item done">✔ 再平票→无人死亡</div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="phase night">
+    <div class="phase-title">④ 夜晚</div>
+    <div class="item done">✔ 仪式规则持续（无需重复布置）</div>
+    <div class="item done">✔ 无 Alibi 机制</div>
+    <div class="item rule">▶ 规则标记 KeyNPC → 选目标</div>
+    <div class="item llm">◆ 狼人密谋对话（多狼分歧时）</div>
+    <div class="item rule">▶ 杀人 → 结构化 Event</div>
+    <div class="item rule">▶ 目击者规则计算</div>
+    <div class="item new">★ P2: 人类可自杀抵消击杀</div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="phase dawn">
+    <div class="phase-title">⑤ 黎明</div>
+    <div class="item rule">▶ 死亡公告 Event</div>
+    <div class="item rule">▶ 线索定向发放</div>
+    <div class="item rule">▶ 各角色分析图更新</div>
+    <div class="item rule">▶ KeyNPC 行为异常检测</div>
+    <div class="item llm">◆ NPC 反应表达</div>
+    <div class="item rule">▶ 胜负判定</div>
+  </div>
+  <div class="arrow">→</div>
+
+  <div class="phase end">
+    <div class="phase-title">⑥ 结局</div>
+    <div class="item neutral">狼人清零 → 好人胜</div>
+    <div class="item neutral">狼人 ≥ 好人 → 狼胜</div>
+    <div class="item done">✔ 渐进揭示：先揭狼人身份</div>
+    <div class="item done">✔ 可点开每人完整分析图+目标历史</div>
+    <div class="item neutral">玩家副目标达成？</div>
+  </div>
+</div>
+
+<!-- ── 子系统 Row 1 ── -->
+<div class="row2">
+  <div class="box goal">
+    <div class="box-title">🎯 目标系统</div>
+    <div class="bi done">✔ 主目标：活下去 + 阵营胜利</div>
+    <div class="bi done">✔ 副目标：保护恋人 / 干掉仇人</div>
+    <div class="bi rule">▶ 由关系图 + 角色设定生成</div>
+    <div class="bi done">✔ 驱动：投票倾向、社交行为、夜间决策</div>
+    <div class="bi done">✔ NPC目标对玩家不可见</div>
+    <div class="bi done">✔ 目标动态变化（关键事件触发）</div>
+    <div class="bi new">★ 例：发现恋人是狼人 → 新增报复副目标</div>
+    <div class="bi new">★ 例：队友背叛 → 消灭队友目标上升</div>
+    <div class="bi q">❓ 目标优先级冲突解法（待定）</div>
+  </div>
+
+  <div class="box analysis">
+    <div class="box-title">🧠 分析图（每角色的主观世界模型）</div>
+    <div class="bi done">✔ 由"该角色知道的Events"构成</div>
+    <div class="bi done">✔ 输出：对每人是狼/人的概率估算</div>
+    <div class="bi rule">▶ 规则决定"该角色能看到哪些事件"</div>
+    <div class="bi rule">▶ 黎明后 + 关键事件后自动更新</div>
+    <div class="bi done">✔ 玩家发言实时写入，当轮即生效</div>
+    <div class="bi done">✔ 玩家看不到NPC分析图</div>
+    <div class="bi new">★ 包含"预期行为"概念（KeyNPC期待）</div>
+    <div class="bi new">★ 行为异常 → 狼概率上升</div>
+    <div class="bi llm">◆ LLM 基于分析图生成发言/指控</div>
+  </div>
+
+  <div class="box decision">
+    <div class="box-title">⚡ 关键节点·选项生成</div>
+    <div class="bi new">★ 玩家先写思维日志（自由文本）</div>
+    <div class="bi new">★ 系统读取：规则+性格+日志+互动</div>
+    <div class="bi new">★ 生成 3-4 个结构化选项（Event 类）</div>
+    <div class="bi rule">▶ 选项本身是 Event，后果确定性执行</div>
+    <div class="bi done">✔ 系统自动触发（条件满足时）</div>
+    <div class="bi done">✔ 后果完全确定（随机感来自目标信息差）</div>
+  </div>
+</div>
+
+<!-- ── 子系统 Row 2 ── -->
+<div class="row2" style="margin-top:10px;">
+  <div class="box meeting">
+    <div class="box-title">🗣️ 投票会议·结构（3-5轮）</div>
+    <div class="bi done">✔ AI NPC 先发言 → 玩家后应对</div>
+    <div class="bi done">✔ 每轮 NPC 基于分析图+目标+性格发言</div>
+    <div class="bi done">✔ 系统直接生成玩家应对选项（无需日志）</div>
+    <div class="bi done">✔ 玩家发言即时更新所有 NPC 分析图</div>
+    <div class="bi rule">▶ 轮次结束条件由规则决定</div>
+    <div class="bi rule">▶ 最终投票由规则计票</div>
+    <div class="bi done">✔ 平票 → 追加自辩轮 → 再平票无人死</div>
+  </div>
+
+  <div class="box ai-inter">
+    <div class="box-title">🤝 AI 之间互动（新增）</div>
+    <div class="bi done">✔ 场景：投票会议NPC互相回应</div>
+    <div class="bi done">✔ 场景：白天背后私下对话（影响分析图）</div>
+    <div class="bi done">✔ 场景：夜晚狼人密谋</div>
+    <div class="bi rule">▶ 规则标记 KeyNPC（谁应该对此事回应）</div>
+    <div class="bi rule">▶ KeyNPC = 目标/关系图 有关联的 NPC</div>
+    <div class="bi new">★ 其他NPC分析图里也有"预期行为"</div>
+    <div class="bi new">★ 例：小黑喜欢小美→小美死→小黑应悲伤</div>
+    <div class="bi new">★ 小黑不悲伤 → 异常 → 其他人狼概率+</div>
+    <div class="bi llm">◆ KeyNPC 用 LLM 按性格表达回应</div>
+    <div class="bi llm">◆ 非KeyNPC 静默（不触发LLM调用）</div>
+  </div>
+
+  <div class="box npc-arch" style="flex:1.5;">
+    <div class="box-title">🎭 NPC 发言架构（已确认）</div>
+    <div class="arch-flow">
+      <div class="arch-box" style="background:#064e3b;color:#34d399;">行动指导图<br><span style="font-size:9px;font-weight:400">策略知识库</span></div>
+      <div class="arch-arrow">+</div>
+      <div class="arch-box" style="background:#064e3b;color:#34d399;">目标<br><span style="font-size:9px;font-weight:400">规则生成</span></div>
+      <div class="arch-arrow">+</div>
+      <div class="arch-box" style="background:#164e63;color:#22d3ee;">分析图<br><span style="font-size:9px;font-weight:400">规则维护</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box" style="background:#1e1b4b;color:#818cf8;">意图<br><span style="font-size:9px;font-weight:400">规则计算</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box" style="background:#3b0764;color:#c4b5fd;">性格过滤<br><span style="font-size:9px;font-weight:400">LLM表达</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box" style="background:#1f2937;color:#d1d5db;">发言<br><span style="font-size:9px;font-weight:400">输出</span></div>
+    </div>
+    <div class="bi done">✔ 底层逻辑（目标+分析）由规则引擎驱动</div>
+    <div class="bi done">✔ 具体发言由LLM结合性格生成</div>
+    <div class="bi new">★ 奸诈型：见风使舵，不直抒胸臆</div>
+    <div class="bi new">★ 直爽型：直接说出分析结论</div>
+    <div class="bi new">★ 懦弱型：附和他人，不主动表态</div>
+    <div class="bi rule">▶ 意图由规则算好再传给LLM</div>
+    <div class="bi new">★ 行动指导图：行为异常检测策略模板（P1）</div>
+    <div class="bi q">❓ 行动指导图具体内容（待深化，已有初稿）</div>
+  </div>
+</div>
+
+<!-- ── 行动指导图待定区 ── -->
+<div class="boundary-box" style="border-color:#f97316;margin-top:10px;">
+  <div class="bt" style="color:#fb923c;">📋 行动指导图·待定内容（已调研，待实现）</div>
+  <div class="brow">
+    <div class="badge" style="background:#431407;color:#fb923c">狼人策略库</div>
+    <div class="btext">悍跳狼（冒充预言家+高调挑战）/ 倒钩狼（先站队再背刺，叙事翻转信号）/ 深水狼（高威望角色异常安静）/ 冲锋狼（投票方向与关系图不符）</div>
+  </div>
+  <div class="brow">
+    <div class="badge" style="background:#431407;color:#fb923c">异常检测规则</div>
+    <div class="btext">性格-行为不匹配（急躁却沉默 +0.2）/ 叙事中途翻转不解释（+0.15）/ KeyNPC沉默（+0.25）/ 投票方向与目标图不符（+0.1）</div>
+  </div>
+  <div class="brow">
+    <div class="badge" style="background:#431407;color:#fb923c">对话引导策略</div>
+    <div class="btext">自证邀请 / 压力试探 / 投票牵引（高威望NPC专属）/ 省略侦测（叙事跳过关键时间节点）</div>
+  </div>
+  <div class="brow">
+    <div class="badge" style="background:#78350f;color:#fbbf24">待定</div>
+    <div class="btext">具体 wolfProbability 阈值调参 / 策略组合识别（如悍跳+倒钩协同）/ 更多性格-行为映射规则</div>
+  </div>
+</div>
+
+<!-- ── LLM 边界 ── -->
+<div class="boundary-box">
+  <div class="bt">🔴 LLM 边界（极重要 · 核心架构决策）</div>
+  <div class="brow">
+    <div class="badge" style="background:#064e3b;color:#34d399">规则引擎</div>
+    <div class="btext">游戏状态 / 事件结构 / 信息访问权限 / 选项后果 / NPC意图计算 / KeyNPC 标记 / 行为异常检测 — 引擎决定，LLM 不可修改</div>
+  </div>
+  <div class="brow">
+    <div class="badge" style="background:#3b0764;color:#c4b5fd">LLM</div>
+    <div class="btext">对话表达 / KeyNPC 角色发言（性格过滤意图）/ 多狼分歧时密谋对话 — 只能用引擎预构建的事实，不能发明游戏信息</div>
+  </div>
+  <div class="brow">
+    <div class="badge" style="background:#78350f;color:#fbbf24">待定</div>
+    <div class="btext">行动指导图具体策略内容 / 目标优先级冲突解法 / 行为异常检测阈值 / P2: 人类自杀机制 / P2: 仪式规则创意解读</div>
+  </div>
+</div>
+
+<!-- ── Legend ── -->
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#34d399"></div><span>规则引擎负责</span></div>
+  <div class="leg"><div class="dot" style="background:#c4b5fd"></div><span>LLM 表达层</span></div>
+  <div class="leg"><div class="dot" style="background:#fbbf24"></div><span>新增/已确认设计</span></div>
+  <div class="leg"><div class="dot" style="background:#4ade80"></div><span>✔ 已决定</span></div>
+  <div class="leg"><div class="dot" style="background:#ef4444"></div><span>❓ 待定问题</span></div>
+</div>
+
+</body>
+</html>
